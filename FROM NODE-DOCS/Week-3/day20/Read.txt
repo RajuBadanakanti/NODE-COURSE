@@ -1,0 +1,49 @@
+******************** DATA BASE - MONGODB *******************************************************************
+ DAY 20 — MongoDB + Mongoose (Database Integration)
+*****************************************************************************************************
+🧠 1. What is MongoDB?
+ANS: MongoDB is a NoSQL document database that stores data as JSON-like documents.
+
+Example Mongo document:
+    {
+        "_id": "679dfksl33",
+        "name": "Rajuluuu",
+        "age": 22,
+        "email": "raju@example.com"
+    }
+
+MongoDB = flexible, scalable, perfect for Node.js.
+___________________________________________________________________________________________________________
+🧠 2. What is Mongoose?
+
+Mongoose is a Node.js library that helps you: 
+    ✔ Connect to MongoDB
+    ✔ Create schemas  
+    ✔ Create models
+    ✔ Validate data
+    ✔ Perform CRUD operations easily
+
+It makes database operations EASY and CLEAN.
+Installation: "npm install mongoose"
+___________________________________________________________________________________________________________
+🧱 4. Connect Node.js → MongoDB
+
+Use MongoDB Atlas (cloud) or Compass (local).
+Today we use local MongoDB Compass for simplicity.
+
+📁 db.js
+    import mongoose from "mongoose";
+    const connectDB = async () => {
+        try {
+            await mongoose.connect("mongodb://127.0.0.1:27017/day20db");
+            console.log("🔥 MongoDB Connected Successfully!");
+        } catch (err) {
+            console.error("❌ MongoDB Connection Failed:", err.message);
+            process.exit(1);
+        }
+    };
+
+    export default connectDB;
+_______________________________________________________________________________________________
+see CURD operations in controllers >>>>>>>>
+_______________________________________________________________________________________________

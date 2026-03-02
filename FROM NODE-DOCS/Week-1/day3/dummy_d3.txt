@@ -1,0 +1,4 @@
+Hello! it is create alternatively
+If you’re reading or writing text files → always use utf8
+If you’re reading binary files (like images, videos, PDFs) → ❌ don’t use utf8
+fs/promises.readFile() → for modern ES (await) module projects

@@ -1,0 +1,21 @@
+*** DAY 17 — Async/Await + Promises + Async Error Handling (Production Ready) ****
+**********************************************************************************************************
+* What is Synchronous (Sync)?
+    👉 Code runs line-by-line,
+    👉 Each line waits for the previous one to finish
+    👉 Blocking behavior
+JavaScript normally executes code in sync mode.
+___________________________________________________________________________
+* What is Asynchronous (Async)?
+    👉 Code does NOT wait
+    👉 Long tasks run in the background
+    👉 Non-blocking behavior
+    👉 JS continues executing next lines
+
+Used for:
+    API calls
+    setTimeout
+    File reading
+    Database queries
+_________________________________________________________________________________________________________ 
+importent Project <<

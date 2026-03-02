@@ -1,0 +1,53 @@
+*** Node Packages Manager *** 
+
+Installing Dev Dependencies 
+
+Some packages are needed only for development, not for production.
+Example: nodemon (auto restart server)
+**>> npm install nodemon --save-dev
+***>> AUTO-SERVER STRAT global level installation "npm install -g nodemon"
+--------------------------------------------------------------------------------------------
+Why We Use dotenv (Environment Variables)
+
+When building backend (Node.js) apps, we often need secret data like:
+
+ > Database passwords
+ > JWT secret keys
+ > API keys
+ > Port number
+ > Cloud service credentials
+
+These should NOT be hardcoded in your source code (very dangerous ❌).
+Instead, we store them in a separate hidden file called .env.
+
+Example:
+
+SECRET_KEY=rajuluuu123
+PORT=5000
+
+
+Environment variables are:
+👉 safer
+👉 private
+👉 easier to manage
+👉 required for deployment
+
+*** What dotenv Actually Does?
+
+dotenv takes the .env file and loads variables into Node’s global environment, specifically this object:
+-   process.env
+
+
+So after calling:
+- dotenv.config();
+
+
+Your .env file values are inserted into:
+
+process.env.SECRET_KEY
+process.env.PORT
+
+
+That’s it!
+dotenv is just a loader.
+--------------------------------------------------------------------------------------------

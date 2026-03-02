@@ -1,0 +1,45 @@
+
+************  Welcome to DAY 27 — API TESTING, DEBUGGING & QUALITY CHECKS (PRO LEVEL) 🚀🧪 ***********************
+
+        Today you’ll learn how real backend developers test and debug APIs before deploying them.
+        This day separates “it works on my machine” from production-ready APIs 😎💪
+_______________________________________________________________________________________________
+🧠 1. Why Testing & Debugging is IMPORTANT
+
+    Without testing ❌:
+        Bugs reach production
+        Frontend breaks
+        Users complain
+        App crashes randomly
+
+    With testing ✅:
+        Confident deployments
+        Stable APIs
+        Easy debugging
+        Faster development
+_______________________________________________________________________________________________
+🧪 2. Postman — Advanced API Testing
+
+You already used Postman.
+Today you’ll use it like a professional tester.
+_________________________________________________________________________________________
+🔹 కోడ్
+        pm.test("Status code is 200", () => {
+        pm.response.to.have.status(200);
+        });
+
+🧠 దీని అర్థం (తెలుగులో):
+        "Status code is 200" → టెస్ట్ పేరు (మనకి అర్థమయ్యేలా)
+        pm.test() → ఒక టెస్ట్ రన్ చేయమని Postman కి చెప్తుంది
+        pm.response.to.have.status(200) →
+        
+👉 API response HTTP status 200 ఉందా లేదా చెక్ చేస్తుంది
+
+📌 200 అంటే:
+        Request success అయింది
+        Server error లేదు
+
+❌ 200 కాకపోతే:
+        Test FAIL అవుతుంది
+        Postman లో ఎర్రగా చూపిస్తుంది
+_____________________________________________________________________________________

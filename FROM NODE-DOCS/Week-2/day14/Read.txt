@@ -1,0 +1,44 @@
+DAY14 - PRO ERROR HANDLING (Express.js)
+
+Every real API needs:
+
+✔️ Proper error messages
+✔️ Correct HTTP status codes
+✔️ Centralized error handler (global)
+✔️ Missing route handler
+✔️ Custom error class
+✔️ Avoid repeated try/catch
+
+You will learn ALL of these today.
+____________________________________________________________________________________________________________
+What is Error Handling in Express?
+    Ans: Error handling means managing errors cleanly without crashing your server.
+_____________________________________________________________________________________________________________
+Create a Custom Error Class (Pro Technique) - 📁 utils/appError.js
+
+______________________________________________________________________________________________________________
+Wrap Async Functions (Avoid try/catch everywhere) - 📁 utils/catchAsync.js 
+
+export const catchAsync = (fn) => {
+  return (req, res, next) => {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+};
+    Now instead of:
+         try {
+            // logic
+        } catch(e) {}
+
+You do:
+router.get("/", catchAsync(getUsers));
+_____________________________________________________________________________________________________________
+Missing Route Handler (Global 404 Handler) - 📁 server.js
+
+Place this AFTER all routes:
+
+app.all("*", (req, res, next) => {
+  next(new AppError(`Route ${req.originalUrl} not found`, 404));
+});
+
+
+Now ANY unknown URL → returns custom 404.

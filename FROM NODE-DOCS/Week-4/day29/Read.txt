@@ -1,0 +1,118 @@
+*********** DAY 29 — LOGGING, MONITORING & PRODUCTION DEPLOYMENT BASICS 🚀📊 *********************************
+
+    Today you step into PRODUCTION MINDSET.
+    From today, you stop thinking like a learner and start thinking like a 
+    backend engineer working in a company 😎💼  
+_____________________________________________________________________________________________________
+🧠 1. Why Logging & Monitoring Matter (REAL TALK)
+
+In production:
+    ❌ You can’t use only console.log
+    ❌ You don’t see user screens
+    ❌ Bugs happen silently 
+
+You NEED:
+    ✔ Logs (what happened?)
+    ✔ Error tracking (where failed?)
+    ✔ Monitoring (is server alive?)
+___________________________________________________________________________________________________
+🪵 2. Logging Levels (Industry Standard)  
+----------------------------------------------------------
+    Level	|    Use
+----------------------------------------------------------
+    error	|    App crashes, failures
+    warn	|    Suspicious but not fatal
+    info	|    Normal app flow
+    debug	|    Detailed dev-only info
+___________________________________________________________________________________________________
+import winston from "winston";
+import DailyRotateFile from "winston-daily-rotate-file";
+import fs from "fs";
+import path from "path";
+
+// 1️⃣ Ensure logs directory exists
+const logDir = path.join(process.cwd(), "logs"); // current working directory root level adding a folder "logs"
+
+if (!fs.existsSync(logDir)) { // if we have not exist folder >>
+  fs.mkdirSync(logDir, { recursive: true }); // folder creates
+}
+
+// 2️⃣ Combined logs (info, warn, error)
+const combinedRotateTransport = new DailyRotateFile({
+  filename: `${logDir}/%DATE%-combined.log`, // IMP >> %DATE%-date string must use % only
+  datePattern: "YYYY-MM-DD",
+  maxSize: "20m",
+  maxFiles: "14d", // keep 14 days
+});
+
+// 3️⃣ Error logs (only errors, kept longer)
+const errorRotateTransport = new DailyRotateFile({
+  filename: `${logDir}/%DATE%-error.log`,
+  datePattern: "YYYY-MM-DD",
+  level: "error",
+  maxSize: "10m",
+  maxFiles: "30d", // keep 30 days
+});
+
+// 4️⃣ Create logger
+const logger = winston.createLogger({
+  level: "info", // level means above all consoled like error, warning, info but not debug
+  format: winston.format.combine( // combining all bellow farmats
+    winston.format.timestamp(),  // each log addinga timestamp
+    winston.format.json(), // each log adding a json type data for user friendly
+  ),
+  transports: [combinedRotateTransport, errorRotateTransport], // transports is played key role like where I can store and where I'm performed
+});
+
+// 5️⃣ Console logs only in development
+if (process.env.NODE_ENV !== "production") {
+  logger.add(
+    new winston.transports.Console({
+      format: winston.format.simple(),
+    })
+  );
+}
+
+export default logger;
+___________________________________________________________________________________________________
+ for auto deleteing logs(recommended) command = npm install winston-daily-rotate-file
+___________________________________________________________________________________________________
+🚀 8. PM2 — Process Manager (VERY IMPORTANT)
+
+    PM2:
+    ✔ Keeps server alive
+    ✔ Auto-restart on crash
+    ✔ Logs management
+    ✔ Clustering support
+
+Install PM2 globally: ***imp
+    npm install -g pm2
+
+Start app with PM2: ***imp
+    pm2 start server.js --name "backend-api"
+
+Check status: *** imp
+    pm2 status
+
+View logs:
+    pm2 logs
+
+Restart:
+    pm2 restart backend-api
+
+Stop: *****imp
+    pm2 stop backend-api
+
+🔥 This is how production servers run Node apps.
+___________________________________________________________________________________________________
+
+
+___________________________________________________________________________________________________
+
+🧾 Final మాట (Remember this)
+
+🟢 Development → Coding easy, console enough
+🔴 Production → Winston MUST
+
+👉 Winston = Production safety net
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

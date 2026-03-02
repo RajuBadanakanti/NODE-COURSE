@@ -1,0 +1,57 @@
+installation >>  "npm install express"
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+HTTP Methods Most commanly using : GET, POST, PUT , DELETE 
+
+*** Top 9 Standard HTTP Methods (Most Important)
+-------------------------------------------------------------------------------------
+|    Method	   |    Purpose	Example Use
+.........................-----------------------------------------------------------
+    GET	       |     Read / Fetch data	Get users list
+    POST	   |     Create new data	Create user
+    PUT	       |     Replace (update completely)	Update entire user object
+    PATCH	   |     Update partially	Change only user email
+    DELETE	   |     Delete data	Delete a user
+    HEAD	   |     Same as GET but without body	Check if resource exists
+    OPTIONS	   |     Check what methods are allowed	Pre-flight CORS
+    CONNECT	   |     Establish a tunnel	Used in HTTPS proxying
+    TRACE	   |     Debug path of request	Used rarely (debugging)
+-------------------------------------------------------------------------------------------
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+MOST MOST commonly used:
+Rank	Method	Why it’s used
+⭐1	res.json()	For APIs returning JSON responses
+⭐2	res.send()	Simple responses, HTML, text
+⭐3	res.status()	Set correct status code
+⭐4	res.sendFile()	Serve frontend files
+⭐5	res.redirect()	Redirects (login, logout - direct open)
+⭐6  res.download()  For download ("./files/report.pdf")
+
+These 5 are used in 90% of backend express apps.
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+**** Using Middleware (VERY IMPORTANT)
+
+Middleware is a function that runs before the route handler.
+
+Example: Custom logger middleware 👇
+
+app.use((req, res, next) => {
+  console.log(`📩 ${req.method} ${req.url}`);
+  next(); // continue
+});
+Middleware must be placed BEFORE routes
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+💡 Why? Middleware is for:
+        * Logging requests
+        * Validating tokens
+        * Authentication
+        * Processing request body
+        * Setting headers
+
+All these actions are needed only when a user sends a request.
+So Express will NEVER run middleware at server start.
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+*** You MUST enable this to receive POST data: "app.use(express.json())"
+
+>> "project" Folder way is best practice for create a multiple routes 

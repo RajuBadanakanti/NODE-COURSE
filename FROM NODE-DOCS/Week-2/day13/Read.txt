@@ -1,0 +1,26 @@
+Folder Structure — MVC Pattern (Very Important):
+ M - Modal
+ V - View 
+ C - Controllers
+ R - Routers (-)
+
+project/
+ ┣ controllers/
+ ┃ ┗ userController.js
+ ┣ routes/
+ ┃ ┗ userRoutes.js
+ ┣ data/
+ ┃ ┗ users.js
+ ┗ server.js
+ _____________________________________________________________________________________________________
+ ?? - nulish operator 
+ ex: const {name, age} = req.body ?? {}
+ So if req.body is "undifined or null" the ?? operator returns left side content like empty
+ So it is used avoiding the error without sharing any data (PUT)
+
+ ⭐ Comparison with ||
+|| checks: false, 0, "" , null, undefined
+
+⭐ Nulish ??
+?? checks: null, undefined
+ _____________________________________________________________________________________________________

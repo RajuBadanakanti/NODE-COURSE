@@ -1,0 +1,26 @@
+| Property                 | Type   | Description                                 | Example                                                    |
+| ------------------------ | ------ | ------------------------------------------- | ---------------------------------------------------------- |
+| `req.url`                | string | The URL/path requested by the client        | `/about`                                                   |
+| `req.method`             | string | HTTP method used                            | `GET`, `POST`, `PUT`, `DELETE`                             |
+| `req.headers`            | object | Headers sent by the client                  | `{ host: 'localhost:3000', 'user-agent': '...' }`          |
+| `req.httpVersion`        | string | HTTP protocol version                       | `1.1` or `2.0`                                             |
+| `req.socket`             | object | Info about the TCP connection               | `req.socket.remoteAddress`                                 |
+| `req.rawHeaders`         | array  | Headers as an array (key/value pairs)       | `[ 'Host', 'localhost:3000', 'Connection', 'keep-alive' ]` |
+| `req.url` + `req.method` | combo  | Used together to handle routes              | Example below 👇                                           |
+| `req.on('data')`         | event  | Receive incoming data (e.g., POST body)     | See example                                                |
+| `req.on('end')`          | event  | Triggered when all request data is received | See example  
+                                              
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+| Property / Method                    | Description                             | Example                                               |
+| ------------------------------------ | --------------------------------------- | ----------------------------------------------------- |
+| `res.writeHead(statusCode, headers)` | Sets the HTTP status & response headers | `res.writeHead(200, { 'Content-Type': 'text/html' })` |
+| `res.statusCode`                     | Manually set status code                | `res.statusCode = 404`                                |
+| `res.setHeader(name, value)`         | Add single header                       | `res.setHeader('Content-Type', 'application/json')`   |
+| `res.getHeader(name)`                | Get header value                        | `res.getHeader('Content-Type')`                       |
+| `res.write(data)`                    | Send data to client (before ending)     | `res.write("Hello Raajuluuu!")`                       |
+| `res.end([data])`                    | End response (optionally send data)     | `res.end("Done!")`                                    |
+| `res.statusMessage`                  | Set custom message for status code      | `res.statusMessage = "OK Done"`                       |
+| `res.finished`                       | Boolean → true if response already sent | `console.log(res.finished)`                           |
+| `res.headersSent`                    | Boolean → true if headers already sent  | `console.log(res.headersSent)`                        |
+| `res.flushHeaders()`                 | Immediately send headers                | Advanced use (for streaming)                          |

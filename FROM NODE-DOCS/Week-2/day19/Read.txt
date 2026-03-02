@@ -1,0 +1,151 @@
+********************** ⚙️ DAY 19 — API Security (Helmet, Rate Limit, CORS, XSS, HPP, Sanitization) *************************
+*******************************************************************************************************************************
+🛡️ 1. Helmet — Secure HTTP Headers - Helmet protects your backend by adding secure headers.
+Protects from:
+    ✔ Clickjacking                                 
+    ✔ MIME sniffing
+    ✔ XSS
+    ✔ Old browser vulnerabilities
+
+>> npm install helmet
+>> import helmet from "helmet"; >>>
+>> app.use(helmet()); 
+
+Helmet అనేది Node.js (Express) లో ఒక Security Middleware.
+ఇది మీ API ని వివిధ hack attacks నుంచి రక్షిస్తుంది.
+app.use(helmet()) వేసిన వెంటనే browser-security headers add అవుతాయి.
+Production లో తప్పనిసరిగా Helmet ఉండాలి.
+_____________________________________________________________________________________________________________________________________
+🛡️ 2, Rate Limiting (Prevent DDoS / API Abuse) :🔥 Stops attackers from sending unlimited requests.
+code:
+
+    import rateLimit from "express-rate-limit";
+    const limiter = rateLimit({
+        windowMs: 15 * 60 * 1000,  // 15 mins
+        max: 100,  // limit each IP to 100 requests
+        message: "Too many requests from this IP. Try again later."
+    });
+
+app.use("/api", limiter);
+__________________________________________________________________________________________________________________
+🛡️ 3. CORS (Cross-Origin Resource Sharing)-/server.js
+    Install: npm install cors
+    Use:
+    import cors from "cors";
+    app.use(cors());
+
+Allow specific domain:
+
+app.use(cors({
+  origin: "http://localhost:3000"
+}));
+___________________________________________________________________________________________________
+🛡️ 4. xss-clean — Prevent Cross-Site Scripting
+    Install: npm install xss-clean
+    Use:
+        import xss from "xss-clean";
+        app.use(xss());
+
+🔥 Removes malicious HTML/JS from user input.
+
+xss-clean అనేది Node.js లో ఒక security tool.
+ఇది user input లో ఉన్న హానికరమైన JavaScript కోడ్ ని తొలగిస్తుంది.
+దీనివల్ల మీ backend మరియు frontend XSS attacks నుండి సురక్షితంగా ఉంటాయి.
+___________________________________________________________________________________________________
+🛡️ 5. HPP — Prevent HTTP Parameter Pollution
+
+    Install:
+    npm install hpp
+
+    Use:
+    import hpp from "hpp";
+    app.use(hpp());
+
+🔥 Prevents attackers from doing:
+    /api/users?admin=true&admin=false&admin=true
+    
+HPP అనేది Express security middleware.
+ఇది hackers పంపే duplicate URL parameters ని block చేస్తుంది.
+ఇది వాడితే మీ API లో HTTP Parameter Pollution జరుగదు
+___________________________________________________________________________________________________ 
+🛡️ 6. Express Mongo Sanitize (Stops NoSQL Injection)
+
+    Install:
+    npm install express-mongo-sanitize
+
+    Use:
+    import mongoSanitize from "express-mongo-sanitize";
+    app.use(mongoSanitize());
+
+Prevents: 
+{ "$gt": "" } 
+attacks.
+
+Express-Mongo-Sanitize అనేది Node.js MongoDB కోసం security middleware.
+User input లో $, . వంటివి ఉంటే remove చేస్తుంది.
+దీనివల్ల NoSQL Injection attacks పూర్తిగా block అవుతాయి.
+___________________________________________________________________________________________________
+🛡️ 7. Prevent JSON Payload Exploits
+
+Limit JSON size: (10kb is recommended size)
+app.use(express.json({ limit: "10kb" })); 
+
+Prevent JSON Payload Exploits అంటే:
+
+👉 “హాకర్స్ server కి పెద్ద, dangerous, invalid JSON పంపి server ని క్రాష్ చేసేందుకు ప్రయత్నిస్తే ఆపడం.”
+    మీరు ఇలా protect చేస్తారు:
+    ✔ JSON size limit
+    ✔ SyntaxError catching
+    ✔ Sanitization
+    ✔ Prototype pollution prevention
+
+🔥 Prevents mega-size JSON attacks.
+___________________________________________________________________________________________________
+🛡️ 8. Prevent HTTP Verb Tampering
+
+Only allow valid methods:
+
+    app.use((req, res, next) => {
+        const methods = ["GET", "POST", "PUT", "DELETE"];
+        if (!methods.includes(req.method)) {
+            return res.status(405).json({ message: "Method Not Allowed" });
+        }
+        next();
+    });
+
+HTTP Verb Tampering అంటే ఏమిటంటే:
+హ్యాకర్లు API కి సరైన HTTP method కంటే వేరే method పంపి
+అనుమతి లేని పనులు చేయడానికి ప్రయత్నిస్తారు.
+
+దాన్ని prevent చేయడం వల్ల:
+
+✔ Wrong methods block అవుతాయి
+✔ Fake DELETE/PUT attacks fail అవుతాయి
+✔ API secure అవుతుంది
+✔ Hackers bypass చేయలేరు
+________________________________________________________________________________________________
+🛡️ 9. Disable X-Powered-By (Security)
+app.disable("x-powered-by");
+
+🔥 Hides the fact you're using Express → safer.
+
+X-Powered-By header server ఏ framework వాడుతోందో బయటపడేస్తుంది.
+దీనివల్ల హ్యాకర్లు Express/Node కోసం ఉన్న special hacks run చేస్తారు.
+అందుకే production apps లో:
+
+app.disable("x-powered-by");
+
+చెయ్యడం తప్పనిసరి.
+___________________________________________________________________________________________________
+ఈ రోజు నువ్వు Express API ని పూర్తి secure గా మార్చే security middlewares నేర్చుకున్నావు:
+✔ helmet → secure headers
+✔ rate limit → DDoS protection
+✔ cors → cross-origin control
+✔ xss-clean → XSS protection
+✔ hpp → parameter pollution prevent
+✔ mongo-sanitize → NoSQL injection block
+✔ JSON limit → payload attack stop
+✔ hide X-powered-by
+ఇవన్నీ ఒక real production backend లో తప్పనిసరిగా ఉండాలి.
+ఇప్పుడు నీ API hacker-proof అయ్యింది 🔥😎
+________________________________________________________________________________________________________

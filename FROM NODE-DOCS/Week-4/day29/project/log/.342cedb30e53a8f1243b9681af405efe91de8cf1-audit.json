@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\rajub\\Learning\\Node\\FROM NODE-DOCS\\Week-4\\day29\\project\\log\\.342cedb30e53a8f1243b9681af405efe91de8cf1-audit.json",
+    "files": [
+        {
+            "date": 1767858621647,
+            "name": "C:\\Users\\rajub\\Learning\\Node\\FROM NODE-DOCS\\Week-4\\day29\\project\\log\\2026-01-08-combine.log",
+            "hash": "64cf24c5de3747e1ffacdd94e0f49afce6a07f9c716e8ab1135fd8a908d34dc5"
+        }
+    ],
+    "hashType": "sha256"
+}

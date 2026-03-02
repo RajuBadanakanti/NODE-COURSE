@@ -1,0 +1,147 @@
+******* DAY 28 — PERFORMANCE & OPTIMIZATION (PRODUCTION LEVEL) 🚀⚡***********************************
+
+Today you’ll learn how to make your backend FAST, SCALABLE, and EFFICIENT —
+the difference between a working API and a high-performance production API 😎💪 
+_____________________________________________________________________________________________
+🧠 1. Why Performance Matters
+
+Slow API ❌:
+    Users leave
+    Frontend feels laggy
+    Server costs increase
+
+Optimized API ✅:
+    Faster responses
+    Handles more users
+    Lower server load
+    Better UX
+___________________________________________________________________________________________
+ ⚡ 2. MongoDB Query Optimization (VERY IMPORTANT)
+
+❌ Bad (fetch everything)
+const users = await User.find();
+
+✅ Good (select only needed fields)
+const users = await User.find().select("name email");
+___________________________________________________________________________________________ 
+⚡ 3. Indexes = SPEED BOOST 🚀
+
+You already learned indexes (Day 21), now see impact.
+
+userSchema.index({ email: 1 });
+
+
+Queries like:
+
+User.findOne({ email });
+
+
+become much faster.
+
+🔥 Rule:
+Index fields you search/filter/sort often.
+----------------------------
+✅ Why do we need Indexes?
+
+When you run a query like:
+
+User.findOne({ email });
+
+❌ Without an index:
+  Database checks every document one by one
+  This is called a collection scan
+  Performance becomes slow as data grows
+
+✅ With an index:
+userSchema.index({ email: 1 });
+
+
+Database knows exactly where emails are stored
+It directly jumps to the matching record
+Query becomes much faster
+That’s why indexes are called a speed boost 🚀
+
+✅ What does email: 1 mean?
+
+  1 → ascending order index
+  -1 → descending order index
+
+It also helps when:
+  Sorting data
+  Filtering data
+  Searching data
+___________________________________________________________________________________________
+ ? - indicates or start the query parameter in url
+ ⚡ 4. Pagination (Must for Large Data)
+
+Never return 10,000 records at once ❌
+
+Basic pagination: 
+const page = Math.max(Number(req.query.page) || 1, 1) >> Math.max(a, b)
+const limit = Math.max(Number(req.query.limit) || 10, 1);
+const skip = (page - 1) * limit;
+
+const users = await User.find()
+  .skip(skip)
+  .limit(limit);
+
+Request: GET /api/v1/users?page=2&limit=5
+___________________________________________________________________________________________
+⚡ 5. Filtering (Smart Queries):
+GET /api/v1/users?age=22
+
+Controller:
+const queryObj = { ...req.query };
+const users = await User.find(queryObj);
+
+🔥 Combine with pagination for best result.
+
+BUT MUST USE:
+  delete queryObj.page
+  delete queryObj.limit
+
+NOTE: >> >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
+“We remove page, limit, and sort from the query object because those are not database fields. 
+They are used only for pagination and sorting, not for filtering documents.”
+  ✔ Clear
+  ✔ Correct
+  ✔ Enough for most interviews
+____________________________________________________________________________
+⚡ 6. Sorting (Database Level)
+GET /api/v1/users?sort=age
+
+Controller:
+  const sortBy = req.query.sort || "createdAt";
+  const users = await User.find().sort(sortBy);
+
+Descending:
+.sort("-age")
+
+BUT MUST USE: 
+  delete queryObj.sortBy
+___________________________________________________________________________________________
+⚡ 7. Lean Queries (BIG PERFORMANCE BOOST)
+const users = await User.find().lean();
+
+lean():
+✔ Skips Mongoose document creation
+✔ Returns plain JS objects
+✔ Faster reads
+
+Use when:
+  You don’t need instance methods
+  Read-only APIs
+
+  NOTE:must write only in GET APIs >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
+___________________________________________________________________________________________
+⚡ 10. Compression (Reduce Response Size)
+
+Install:
+npm install compression
+
+Use:
+  import compression from "compression";
+  app.use(compression());
+
+🔥 Reduces JSON size → faster network.
+___________________________________________________________________________________________

@@ -1,0 +1,3 @@
+# git ignore foldera ans files
+uploads/
+.env/

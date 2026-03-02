@@ -1,0 +1,84 @@
+****** DAY18 — REQUEST VALIDATION + SANITIZATION (PRO BACKEND LEVEL) 🚀🔥******
+********************************************************************************************
+DAY 18 — Validation Using JOI + express-validator + Custom Middleware
+
+We will learn 3 levels of validation:
+
+1️⃣ Basic custom validation (our own middleware)
+2️⃣ express-validator (popular library)
+3️⃣ Joi (enterprise-level validator)
+______________________________________________________________________________________
+Today you learn how to validate user input properly.
+Validation is CRITICAL because your API should never accept:
+
+❌ empty data
+❌ wrong data
+❌ invalid email
+❌ short password
+❌ bad formats
+❌ wrong types
+
+Today your API becomes bulletproof
+______________________________________________________________________________________
+Why Do We Need Validation?
+
+    Without validation:
+
+    ❌ Wrong data enters DB
+    ❌ App crashes
+    ❌ Security problems
+    ❌ Unpredictable behavior
+
+    With validation:
+
+    ✔️ Data is clean
+    ✔️ No crashes
+    ✔️ High security
+    ✔️ API becomes reliable
+____________________________________________________________________________________________________
+🧠  Validation Using express-validator (Intermediate Level) - "npm install express-validator"
+    - *****all methods in pdf*****
+____________________________________________________________________________________________________
+🧠 Enterprise Level Validation Using Joi (Impartent)
+
+    Joi is used in:
+    ✔️ Netflix
+    ✔️ Walmart
+    ✔️ PayPal
+    ✔️ Enterprise systems
+
+    Install: npm install joi
+------------------------------------------------------------
+✔️ Create Joi Schema : 📁 validators/userSchema.js
+
+    import Joi from "joi";
+
+    export const userSchema = Joi.object({
+        name: Joi.string().min(3).required(),
+        age: Joi.number().integer().min(1).required(),
+        email: Joi.string().email().required(),
+        password: Joi.string().min(6).required()
+    });
+-------------------------------------------------------------------
+✔️ Create validation middleware: 📁 middlewares/joiValidate.js
+
+    import { userSchema } from "../validators/userSchema.js";
+
+    export const joiValidateUser = (req, res, next) => {
+        const { error } = userSchema.validate(req.body);
+
+        if (error) {
+            return res.status(400).json({
+            success: false,
+            message: error.details[0].message
+            });
+        }
+
+        next();
+    };
+-----------------------------------------------------------------
+✔️ Use in Route
+router.post("/", joiValidateUser, createUser);
+_____________________________________________________________________________________
+Validation Id is importent >> middilewares/ValidationId 
+_______________________________________________________________________________________-

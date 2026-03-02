@@ -1,0 +1,22 @@
+export const products = [
+    {
+        id:1,
+        product:"Laptap",
+        price:45000
+    },
+    {
+        id:2,
+        product:"TV",
+        price:24000
+    },
+    {
+        id:3,
+        product:"iPhone",
+        price:82000
+    },
+    {
+        id:4,
+        product:"Frize",
+        price:20000
+    }
+]

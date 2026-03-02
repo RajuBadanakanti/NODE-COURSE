@@ -1,0 +1,87 @@
+**************** DAY 21 — Mongoose Advanced Features *****************************************************
+********************************************************************************************************
+🧠 1. Schema Types (Advanced)
+
+In Mongoose, these are the common schema types:
+    String, Number, Boolean, Date, Array, Object, ObjectId (for relationships)
+
+Example advanced schema:
+const userSchema = new mongoose.Schema({
+  name: {
+        type: String,
+        required:true
+        },
+        ------------
+        age: Number,
+        email: String,
+        isActive: Boolean,
+        createdAt: Date,
+});
+
+🟢 Summary (Top 10 Validators):
+    Validator	            Purpose
+    required	            Field must exist
+    minlength	            Min characters
+    maxlength	            Max characters
+    min                     Smallest allowed number
+    max	                    Biggest allowed number
+    enum	                Allowed values only
+    match	                Regex validation
+    unique	                No duplicates
+    validate	            Custom validation
+    default	                Auto value
+________________________________________________________________________________________________
+🧠 3. Custom Validators (VERY IMPORTANT) - (model/userSchema.js)
+
+Example: allow only Gmail emails:
+  email: {
+    type: String,
+    validate: {
+      validator: function (v) {
+        return v.endsWith("@gmail.com");
+      },
+      message: "Only Gmail emails allowed!"
+    }
+  }
+________________________________________________________________________________________________
+🧠 5. Pre & Post Middleware (Model Hooks)
+Mongoose gives special functions called middleware or hooks that run before or after certain operations on a model
+(like save, update, delete, validate, etc.).
+
+Hooks = run code before or after an event.
+
+✔ Pre-save hook: 
+(Used for password hashing, slug generation, etc.)
+  userSchema.pre("save", function (next) {
+    console.log("Before saving user:", this.name);
+    next();
+  });
+------------------------------------------------------------
+✔ Post-save hook:
+userSchema.post("save", function (doc, next) {
+  console.log("User saved:", doc.name);
+  next();
+});
+________________________________________________________________________________________________
+🧠 List of Most Common Valid Hook Names
+
+Document middleware:
+    "save"
+    "validate"
+    "remove"
+    "deleteOne"
+    "init"
+
+Query middleware:
+    "find"
+    "findOne"
+    "findOneAndUpdate"
+    "findOneAndDelete"
+    "updateOne"
+    "deleteMany"
+
+Model middleware:
+    "insertMany"
+
+These must be used exactly as is.
+________________________________________________________________________________________________

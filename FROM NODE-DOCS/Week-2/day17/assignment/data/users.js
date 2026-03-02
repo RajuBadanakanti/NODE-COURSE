@@ -1,0 +1,22 @@
+export const users = [
+{
+    id:1,
+    name:"Arun",
+    age:24
+},
+{
+    id:2,
+    name:"Bhuvan",
+    age:26
+},
+{
+    id:3,
+    name:"Chaitra",
+    age:25
+},
+{
+    id:4,
+    name:"Dhanush",
+    age:24
+}
+]

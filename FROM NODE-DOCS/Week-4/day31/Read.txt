@@ -1,0 +1,28 @@
+******************* ⚙️ DAY 31 — Advanced Authentication (JWT Refresh + Password Reset) ***********************
+    What you’ll build today
+
+    ✔ Access Token (short-lived)
+    ✔ Refresh Token (long-lived)
+    ✔ Secure token rotation
+    -------------------------
+    ✔ Forgot password flow
+    ✔ Reset password with token
+    ✔ Token expiration & security 
+___________________________________________________________________________________________________________ 
+🚨 Best practice:
+
+npm install cookie-parser
+
+import cookieParser from "cookie-parser"
+app.use(cookieParser())
+
+Store refresh token in HTTP-only cookie, not response body.
+
+Example:
+
+res.cookie("refreshToken", refreshToken, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "strict"
+})
+___________________________________________________________________________________________________________

@@ -1,0 +1,19 @@
+/* ****** routers setup - userRouter.js file******** */
+----------------------------------------------------------------------------
+/** Serving Static Files (HTML, CSS, JS, Images) - index.html folder **/
+-------------------------------------------------------------------------
+/*** Query Params & Route Params ****/
+app.get("/:id", (req, res) => {
+    const paramId = req.param.id
+    res.send(`User Params Id: ${paramId}`)
+})
+-----------------------------------------------------------------
+/*** Search Query Params *****/
+URL : /search?keyword=node&limit=10
+
+app.get("/search", (req, res) => {
+    const {keyword, limit} = req.query
+    res.json({keyword,limit})
+})
+------------------------------------------------------------------------
+/*** Every time static routes must above on dyanamic routes ***/

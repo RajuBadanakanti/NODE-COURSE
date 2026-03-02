@@ -1,0 +1,13 @@
+ 🧠 1. What is Routing?
+Routing means deciding what response to send based on the request URL. 
+ex:"/", "/about"."/contact"...etc 
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+ if (req.url === "/") res.end("Home");
+else if (req.url === "/about") res.end("About");
+else if (req.url === "/contact") res.end("Contact");
+else res.end("404");
+
+👉 This works but becomes hard to maintain once you have many routes.
+Let’s fix that with a route handler object. 

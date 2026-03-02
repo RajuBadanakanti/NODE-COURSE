@@ -1,0 +1,49 @@
+⚙️ DAY 23 — JWT Authentication (Production Pattern)
+What you’ll build today
+
+✔ Register API
+✔ Login API
+✔ Password hashing (bcrypt)
+✔ JWT token generation
+✔ Protect routes with auth middlewares
+_____________________________________________________________________________________________________
+ 🧠 1. What is Authentication?
+
+Authentication = Who are you?
+Authorization = What are you allowed to do?
+  
+Flow (JWT):
+    Register → Login → Get Token → Send Token → Access Protected Routes
+_______________________________________________________________________________________________________
+🧰 2. Install Required Packages
+
+🔐 1️⃣ bcryptjs — Password Security
+npm install bcryptjs
+
+👉 What is bcryptjs?
+    bcryptjs is used to HASH passwords before storing them in the database.
+
+❌ Never store plain passwords
+✔ Always store hashed passwords
+-----------------------------------------
+🔑 2️⃣ jsonwebtoken — Authentication Tokens
+npm install jsonwebtoken
+
+👉 (JWT)?
+    jsonwebtoken is used to generate login tokens.
+
+After login:
+    server gives token
+    client sends token with every request
+    server verifies token
+_____________________________________________________________________________________________________
+🧠 What is bcrypt / bcryptjs?
+
+bcrypt is a password hashing algorithm.
+In Node.js we usually use:
+
+bcryptjs (pure JS)
+or bcrypt (native, faster)
+
+It converts a plain password into a hashed password that looks like random text.
+_____________________________________________________________________________________________________  

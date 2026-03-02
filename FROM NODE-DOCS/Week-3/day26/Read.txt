@@ -1,0 +1,14 @@
+******* to DAY 26 — PRODUCTION-READY PROJECT STRUCTURE (MVC + CONFIG + ENV) 🚀🏗️ ************************************
+
+Today is a HUGE turning point.
+From now on, your backend projects will look like real company codebases, not tutorials.
+
+You will learn:
+✔ Clean MVC architecture
+✔ Config & env management
+✔ App bootstrap pattern
+✔ Centralized error handling
+✔ Scalable folder structure
+
+This is how senior backend developers organize projects 😎💪
+___________________________________________________________________________________________________

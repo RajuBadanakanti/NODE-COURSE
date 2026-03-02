@@ -1,0 +1,157 @@
+*** DAY 15 — EXPRESS MIDDLEWARE DEEP DIVE 🚀
+Today you level up to professional backend developer level.
+After this day, you will completely understand:
+
+✔️ What is middleware
+✔️ How middleware flow works
+✔️ Types of middleware
+✔️ Built-in middleware
+✔️ Third-party middleware
+✔️ Custom middleware
+✔️ Logging middleware
+✔️ Authentication middleware (dummy)
+✔️ Request → Response lifecycle
+
+This is one of the MOST IMPORTANT days in Express.js
+_________________________________________________________________________________________________
+1. What is Middleware?
+    Ans :Middleware = a function that runs before the route handler.
+    It receives:
+        req → request
+        res → response
+        next() → pass control to next middleware
+
+Example:
+app.use((req, res, next) => {
+  console.log("Middleware running...");
+  next();
+});
+If you do not call next() → request will stop.
+_________________________________________________________________________________________________
+2. How Middleware Flow Works (VERY IMPORTANT)
+
+Request → Middleware 1 → Middleware 2 → Route Handler → Response
+
+Example flow:
+    app.use(mw1);
+    app.use(mw2);
+    app.get("/", routeHandler);
+Order matters.
+Middleware ఆర్డర్ చాలా ముఖ్యం:
+ security middlewares → parsers middlewares → logging middlewares → routes middlewares → error handler middlewares.
+_____________________________________________________________________________________________________________________
+
+3. Types of Middleware in Express
+    Type	                  |      Example
+  -------------------------------------------------------------                 
+  Built-in	                |    express.json(), express.static()
+  Custom middleware	        |    Logging, authentication
+  Third-party	              |    morgan, cors, helmet
+  Error-handling middleware	|    (err,req,res,next)
+  Router-level middleware	  |    router.use(...)
+
+You will learn all today.
+____________________________________________________________________________________________________________
+🧠 express.json(): is a built-in middleware in Express
+ that parses (converts) JSON request body into JavaScript object and puts it inside:req.body
+ Ex: app.use(express.json())
+____________________________________________________________________________________________________________
+🧠 express.urlencoded():is a built-in Express middleware 
+that parses URL-encoded form data and puts it into req.body.
+Ex:
+This type of data comes from HTML forms:
+
+    <form method="POST" action="/login">
+      <input name="username" />
+      <input name="password" />
+    </form>
+
+The browser sends this form to the server in this format:
+  username=raju&password=12345
+
+This is called URL-encoded data.
+Ex: app.use(express.urlencoded({ extended: true }));  // Accept form data
+ ____________________________________________________________________________________________________________
+🧠 express.static(): is a built-in Express middleware used to serve static files to the client.
+Static files means:
+HTML files, CSS, JavaScript, Images, Videos, PDFs, Icons, Uploaded files
+Basically: any file that does not change during runtime.
+
+Without express.static(), you CANNOT open files like:
+    http://localhost:3000/logo.png
+    http://localhost:3000/style.css
+    http://localhost:3000/index.html
+
+public/logo.png
+public/home.html
+EX: app.use(express.static("public"));
+____________________________________________________________________________________________________________
+🧠 Custom Middleware (Logging)
+Create simple logger:
+
+  app.use((req, res, next) => {
+    console.log(`📥 ${req.method} ${req.url}`);
+    next();
+  });
+____________________________________________________________________________________________________________
+🧠 Authentication Middleware (Dummy)
+Middleware that checks if user has token:
+
+  const auth = (req, res, next) => {
+    const token = req.headers.authorization;
+
+    if (!token || token !== "12345") {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    next();
+  };
+
+  Apply to a route:
+
+  app.get("/secret", auth, (req, res) => {
+      res.send("🎉 Welcome to secret area!");
+  });
+____________________________________________________________________________________________________________
+🧠 Third Party Middlewares:
+--------------------------
+Morgan = Morgan is a HTTP request logging middleware for Express.
+npm install morgan - app.use(morgan("dev)) 
+_______________________________________________________________________
+CORS = Permission system - 
+for frontend → backend communication
+when they run on different origins.
+
+npm install cors - import cors from "cors" - app.use(cors());
+____________________________________________________________________________________________________________
+🧠 Route-Level Middleware : Protect admin routes
+Only users who are "admin" should be able to open specific pages or APIs.
+
+Example: /admin, /dashboard, /settings
+checkAdmin blocks non-admin users.
+
+Middleware only for specific routes:
+
+const checkAdmin = (req, res, next) => {
+  if (req.query.admin === "true") next();
+  else res.status(403).send("Forbidden");
+};
+
+app.get("/admin", checkAdmin, (req, res) => {
+  res.send("Welcome Admin!");
+});
+____________________________________________________________________________________________________________
+🔐 Authentication
+What it is: The process of verifying who a user is.
+
+Purpose: To confirm the user’s identity.
+Example: Logging in with a username & password, fingerprint scan, OTP, etc.
+Question answered: Are you really who you claim to be?
+
+🔑 Authorization
+What it is: The process of determining what actions or access a user is allowed to have.
+
+Purpose: To control access to resources.
+Example: Granting access to view/edit files, admin permissions, etc.
+Question answered: What are you allowed to do?
+____________________________________________________________________________________________________________

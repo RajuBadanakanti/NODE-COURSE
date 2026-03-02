@@ -1,0 +1,42 @@
+****************** ⚙️ DAY 25 — File Uploads with Multer (Production Ready) *********************************
+What you’ll build today
+
+✔ Upload images/files
+✔ Validate file type & size
+✔ Store files locally
+✔ Protect upload routes with JWT
+✔ Upload profile image for user
+_____________________________________________________________________________________________________________
+🧠 1. What is Multer?
+
+Multer is a middleware for handling multipart/form-data
+(mainly used for file uploads).
+
+Express cannot handle file uploads by default → Multer is required.
+---------------------------------
+🧰 2. Install Multer
+    * npm install multer
+___________________________________________________________________________________________________________
+1️⃣ "photo" అంటే ఏమిటి?
+
+క్లయింట్ (Postman / Frontend) నుంచి వచ్చే file field name
+
+అంటే మీరు form-data లో ఇలా పంపాలి:
+
+Key: photo
+Value: (image file)
+______________________________________________________________
+🧠 10. Upload Multiple Files (Optional)
+upload.array("photos", 5)
+
+
+Or mixed fields:
+
+upload.fields([
+  { name: "photo", maxCount: 1 },
+  { name: "docs", maxCount: 2 }
+]);
+
+or upload.single("photo") for single
+
+___________________________________________________________________________________________________________
